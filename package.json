@@ -1,0 +1,15 @@
+{
+  "name": "chatgpt-subscription-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatGPT 订阅年度预算、30 天质保退款估算和开票核对指南",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "lib/money.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

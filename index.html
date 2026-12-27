@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ChatGPT 订阅计算器 · 年度预算与退款估算 | AIPlusGate</title>
+<meta name="description" content="按自填月费与付费月数计算 ChatGPT Plus、Pro 的年度预算，比较开票前后费用，并按适用的 30 天质保条款试算退款。数据只在本地处理。">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="lib/money.js"></script>
+<script defer src="data/plans.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<svg class="symbols" width="0" height="0" aria-hidden="true"><defs><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8m-8 5h.4m3.6 0h.4m3.6 0h.4M8 16.5h.4m3.6 0h.4m3.6 0h.4"/></symbol><symbol id="i-refund" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m1-3 3 4 3-4m-3 4v5m-3-4h6"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8.5 11.5l2.5 2.6 4.7-5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-forward" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol><symbol id="i-hint" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6m-6 5h6"/></symbol></defs></svg>
+<a class="skip" href="#main">跳至计算器</a>
+<header><div class="wrap nav">
+<a href="#main" class="brand"><img width="34" height="34" src="assets/mark.svg" alt="">AIPlusGate</a>
+<nav aria-label="页面导航"><a href="#estimator">费用试算</a><a href="#compare">套餐对比</a><a href="#checklist">购买清单</a><a href="#sources">规则与来源</a></nav>
+<button id="print" class="outline"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg>打印结果</button>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<div><div class="eyebrow"><span></span> 开源工具 <i></i> 本地计算</div>
+<h1>ChatGPT 订阅计算器</h1>
+<p>调整月费和使用时长，算清一年花销，也能估算订阅提前失效时的退款。</p></div>
+<img src="assets/calendar.svg" width="316" height="154" alt="" aria-hidden="true">
+</div>
+<noscript>计算器需要 JavaScript。开启后即可本地使用，无需登录。<a href="docs/guide.md">阅读文字指南</a></noscript>
+<div id="estimator" class="calculator">
+<section class="editor panel" aria-label="计算条件">
+<div class="switch" role="group" aria-label="计算类型">
+<button id="budget" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg>年度预算</button>
+<button id="refund" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-refund"/></svg>退款估算</button>
+</div>
+<div class="form-row">
+<div>
+<label id="option-label" for="plan">参考套餐</label>
+<div class="select"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><select id="plan" aria-labelledby="option-label"></select><select id="condition" aria-labelledby="option-label" hidden>
+<option value="eligible">假设符合 30 天质保</option><option value="unknown">暂不确定是否适用</option>
+<option value="pending">还未成功开通</option><option value="excluded">封号等除外情形</option>
+<option value="official">官方或其他渠道</option>
+</select></div>
+</div>
+<div><label id="money-label" for="price">每月费用（元）</label>
+<div class="input-wrap"><span>¥</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" id="price" aria-describedby="error" value="158.00"></div>
+</div>
+</div>
+<p class="error" id="error" role="alert" hidden></p>
+<div class="measure"><label for="duration" id="duration-label">一年内付费月数</label>
+<div class="stepper"><button id="minus" aria-label="减少"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><strong id="quantity">12 个月</strong><button aria-label="增加" id="plus"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</div>
+<input class="range" type="range" id="duration" min="1" max="12" value="12" step="1" aria-labelledby="duration-label">
+<div class="ticks" aria-hidden="true"><span id="start-tick">1 个月</span><span id="end-tick">12 个月</span></div>
+<div class="info"><svg class="ico" aria-hidden="true"><use href="#i-hint"/></svg><p id="note"></p></div>
+<div class="bottom"><span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>无需登录，数据仅在本机计算</span><button id="reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>重置</button></div>
+</section>
+<section class="ticket" aria-labelledby="result-label">
+<div class="ticket-top"><div><h2 id="result-label">预计年度支出</h2><div id="total" aria-live="polite" aria-atomic="true"></div></div>
+<span class="currency">CNY</span></div>
+<div id="formula"></div>
+<div class="tear"></div>
+<div class="receipt">
+<div class="line"><span id="item-one">参考套餐</span><b id="one"></b></div>
+<div class="line"><span id="item-two">付费时长</span><b id="two"></b></div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="line"><span id="item-three">折合每月支出</span><b id="three"></b></div>
+</div>
+<button id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>复制计算结果</span></button>
+<div id="copy-hint" role="status"></div>
+<textarea id="manual-copy" readonly hidden aria-label="手动复制计算结果"></textarea>
+</section>
+</div>
+<section class="section" id="compare">
+<div class="section-title"><h2>套餐费用对比</h2><div role="group" class="mini-switch" aria-label="选择套餐系列"><button aria-pressed="true" id="show-plus">Plus</button><button aria-pressed="false" id="show-pro">Pro</button></div></div>
+<p class="caption">按 AIPlusGate 公开报价举例，可在上方输入其他渠道的实际月费。<a href="#sources">查看依据</a></p>
+<div class="panel tablebox"><table>
+<thead><tr><th scope="col">套餐</th><th scope="col">参考月费</th><th scope="col" id="projected">12 个月合计</th><th scope="col">发票说明</th><th scope="col" aria-label="操作"></th></tr></thead>
+<tbody id="rows"></tbody></table><p id="difference"></p></div>
+</section>
+<section class="section" id="checklist">
+<div class="section-title"><h2>付款前核对清单</h2><strong id="progress" role="status">0 / 5</strong></div>
+<p class="caption">逐项确认后再做决定。勾选只在本页有效，刷新后清空。</p>
+<div class="panel tasks">
+<label><input type="checkbox"><span><b>账号归属与地区</b>确认登录的是自己的个人账号，服务支持所在地和付款方式。</span></label>
+<label><input type="checkbox"><span><b>原订阅的到期日</b>核对自动续费、剩余天数和原购买渠道，避免重复扣费或覆盖有效期。</span></label>
+<label><input type="checkbox"><span><b>实付金额与发票</b>核对收款方、含票总价、开票主体和补开条件。先问财务能否报销。</span></label>
+<label><input type="checkbox"><span><b>账号访问权限</b>不要把密码、验证码、Cookie 或 Session 交给他人。需要交出登录权限时请停下。</span></label>
+<label><input type="checkbox"><span><b>退款条款</b>分别核实未开通、已开通后失效的处理方式，记录证明材料、适用范围和除外条件。</span></label>
+</div>
+</section>
+<section class="section" id="sources">
+<h2>计算规则与来源</h2>
+<p class="caption">AIPlusGate 经营第三方订阅服务，与 OpenAI 无隶属或授权关系。以下资料核对于 <time id="date">2026-12-27</time>。</p>
+<div class="panel faqs">
+<details><summary>Plus 和 Pro 怎么选？</summary><p>先看自己完成的任务。偶尔触达用量上限，可以先记录一周内被迫中断的次数。若持续影响工作，再比较升级的实际差额与节约的时间。Pro 100、200、500 的主要差别包括可用额度和加速范围。ChatGPT 订阅不含 API 账单。</p><p><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">OpenAI · Plus 说明 ↗</a>　<a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">Pro 档位 ↗</a></p></details>
+<details><summary>年度预算如何计算？为什么有三个 Plus 价格？</summary><p>年度预算等于每月实际费用乘以一年内的付费月数，月均支出再除以 12。未假定存在年付优惠，未包含额外汇兑或税费。商家示例按人民币计，官方或其他渠道请自行填入折算后的实际金额。</p><p>卡充、普通代充、开票版有不同的办理和凭证条件。AIPlusGate 支持支付宝，卡充不含发票，普通版不能事后补选开票版。价格和条款会变化，以下链接用于核对。</p><p><a href="https://aiplusgate.com/#plans">服务商报价 ↗</a>　<a href="https://aiplusgate.com/guides/chatgpt-plus-invoice/">开票说明 ↗</a></p></details>
+<details><summary>哪些订单可以按剩余天数估算退款？</summary><p>这里仅演示 AIPlusGate 质保范围内的 Plus、Pro 100、Pro 200 等适用订单。成功开通后 30 天内订阅提前失效，计算示例为实付金额 × 核定剩余天数 ÷ 30，最后四舍五入到分。封号、中转、反代、逆向等非个人正常使用及账号以前充过来路不明的低价卡，均不在质保范围。</p><p>请按购买时的条款核实。未开通、未兑换卡密和官方直订需要分别核查，不能套用此公式。本工具不判断资格，不提交申请。</p><p><a href="https://aiplusgate.com/terms/">商家售后条款 ↗</a>　<a href="https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription">官方退款帮助 ↗</a></p></details>
+<details><summary>计算器会保存账号信息吗？</summary><p>工具不连接账号，不保存输入，没有统计脚本。复制和打印仅在你主动点击时触发。查看外部资料会打开相应网站。请勿向他人交出登录凭据。代充可能涉及会话资料，卡充外部兑换也可能索要会话资料。</p><p><a href="https://openai.com/policies/terms-of-use/">OpenAI 使用条款 ↗</a>　<a href="https://aiplusgate.com/privacy/">服务商隐私说明 ↗</a></p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>AIPlusGate · 开源订阅工具</span><a href="#main">返回顶部 ↑</a></footer>
+</body></html>
