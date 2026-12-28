@@ -52,6 +52,15 @@
 - [ ] 如果是在 AIPlusGate 下单，用下单联系邮箱查原订单。该邮箱可能与会员账号不同。区分已经扣款、已经发卡、已经兑换和权益生效。
 - [ ] 保存订单号、扣款时间、商品名和报错文字。向原渠道求助前给截图打码。切勿在 GitHub Issue、评论或群聊里贴订单、邮箱、会话资料或卡密。
 
+### 付款后显示 Free，和到期后找不到聊天，分别查什么？
+
+| 当前看到的情况 | 先做一次核对 | 中文操作说明 |
+| --- | --- | --- |
+| 付款成功，账号仍是 Free | 用收据确认付款渠道。换过登录方式或工作区时，先核对原账号和个人工作区，暂缓再次付款。 | [网页直订、App Store 和 Google Play 分别查哪里](https://aiplusgate.com/guides/chatgpt-plus-paid-still-free/#section-4) |
+| 会员刚到期，侧栏少了旧对话 | 先用原账号搜索对话里的关键词，再查归档记录。先确认对话在哪个工作区，再决定是否续订。 | [按账号、工作区和归档逐项查找](https://aiplusgate.com/guides/chatgpt-plus-expired-chat-history/#section-2) |
+
+两份中文说明由 AIPlusGate 编写。官方订阅归属问题可查 [OpenAI 的订阅恢复说明](https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes)。排查时请保管好自己的登录凭据，不要向第三方提供 Session。
+
 ### 哪些情形适用 30 天估算
 
 按 [AIPlusGate 售后条款](https://aiplusgate.com/terms/#refunds)，先看订单是否曾经开通成功。
